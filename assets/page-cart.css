@@ -82,6 +82,7 @@ table td:first-child{
     margin-top:0;
    border: none;
    border-top: 1px solid #E5E8EC;
+   overflow: visible;
 }
  .shoppingcart-content .cart-content .shopping-cart-content tr {
   position: relative;
@@ -119,6 +120,20 @@ table td:first-child{
    vertical-align: text-top;
    font-size:16px;
    display: inline-flex;
+}
+ .shoppingcart-content .cart-content .shopping-cart-content .each-item .delete-item .alo_tooltip-content {
+   left: auto;
+   right: -6px;
+   -webkit-transform: translate(0, 0);
+   -moz-transform: translate(0, 0);
+   -ms-transform: translate(0, 0);
+   -o-transform: translate(0, 0);
+   transform: translate(0, 0);
+}
+ .shoppingcart-content .cart-content .shopping-cart-content .each-item .delete-item .alo_tooltip-content:before {
+   left: auto;
+   right: 9px;
+   margin-left: 0;
 }
  .shoppingcart-content .cart-content .shopping-cart-content .each-item .product-thumb img {
   width: 100%;
