@@ -1,0 +1,37 @@
+{%- liquid
+  assign raw_value = value | default: ''
+  if raw_value contains ' | '
+    assign gf_entries = raw_value | split: ' | '
+  elsif raw_value contains '), '
+    assign normalized_value = raw_value | replace: '), ', ') | '
+    assign gf_entries = normalized_value | split: ' | '
+  else
+    assign gf_entries = raw_value | split: '|||'
+  endif
+-%}
+<div class="pp-gift-for-list" title="{{ raw_value | escape }}">
+  {%- for entry in gf_entries -%}
+    {%- assign trimmed_entry = entry | strip -%}
+    {%- if trimmed_entry != blank -%}
+      {%- assign last_char = trimmed_entry | slice: -1, 1 -%}
+      {%- if last_char == ')' and trimmed_entry contains ' (' -%}
+        {%- assign parts = trimmed_entry | split: ' (' -%}
+        {%- assign size_part = '(' | append: parts.last -%}
+        {%- assign title_limit = parts.size | minus: 1 -%}
+        {%- capture title_part -%}
+          {%- for p in parts limit: title_limit -%}{%- unless forloop.first %} ({%- endunless -%}{{ p }}{%- endfor -%}
+        {%- endcapture -%}
+        <div class="pp-gift-for-item">
+          <span class="pp-gf-bullet" aria-hidden="true">•</span>
+          <span class="pp-gf-name">{{ title_part }}</span>
+          <span class="pp-gf-size">{{ size_part }}</span>
+        </div>
+      {%- else -%}
+        <div class="pp-gift-for-item pp-gift-for-item--plain">
+          <span class="pp-gf-bullet" aria-hidden="true">•</span>
+          <span class="pp-gf-name">{{ trimmed_entry }}</span>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+</div>

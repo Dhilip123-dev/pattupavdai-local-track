@@ -11,12 +11,30 @@
       {%comment%}<h5 class="title">{{ 'cart.general.you_have' | t }} <span class="count-item">{{ cart.item_count }}</span> {{ 'cart.general.your_cart' | t }}</h5>{%endcomment%}
       <ul class="list-item">
         {% for item in cart.items%}
+        {%- assign is_gift_wrap_item = false -%}
+        {%- if settings.product_gift != blank and item.product.handle == settings.product_gift -%}
+          {%- assign is_gift_wrap_item = true -%}
+        {%- endif -%}
         <li class="product-item" data-product-id="{{ item.id }}">
-          <a href="{{ item.product.url }}" class="thumb">
-            <img class="lazyload" loading="lazy" data-src="{{ item | img_url: 'small' }}" width="80" alt="{{item.title}}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
-          </a>
+          {%- if is_gift_wrap_item -%}
+            <span class="thumb pp-gift-thumb-static" aria-label="{{ item.product.title | escape }}">
+              {%- if item.image != blank -%}
+                <img class="lazyload" loading="lazy" data-src="{{ item | img_url: 'small' }}" width="80" alt="{{item.title}}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+              {%- else -%}
+                <span class="pp-gift-thumb-placeholder pp-gift-thumb-placeholder--mini" aria-hidden="true">{% render 'icon_gift' %}</span>
+              {%- endif -%}
+            </span>
+          {%- else -%}
+            <a href="{{ item.product.url }}" class="thumb">
+              <img class="lazyload" loading="lazy" data-src="{{ item | img_url: 'small' }}" width="80" alt="{{item.title}}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+            </a>
+          {%- endif -%}
           <div class="info">
-            <a href="{{ item.product.url }}" class="product-name">{{ item.product.title }}</a>
+            {%- if is_gift_wrap_item -%}
+              <span class="product-name pp-gift-title-static">{{ item.product.title }}</span>
+            {%- else -%}
+              <a href="{{ item.product.url }}" class="product-name">{{ item.product.title }}</a>
+            {%- endif -%}
               {%- if item.product.has_only_default_variant == false or item.properties.size != 0 or item.selling_plan_allocation != nil -%}
                 <dl>
                   {%- if item.product.has_only_default_variant == false -%}
@@ -31,7 +49,7 @@
                   {%- for property in item.properties -%}
                   {%- assign property_first_char = property.first | slice: 0 -%}
                   {%- if property.last != blank and property_first_char != '_' -%}
-                  <div class="product-option">
+                  <div class="product-option{% if property.first == 'Gift wrap for' %} pp-product-option--gift{% endif %}">
                     <dt>{{ property.first }}: </dt>
                     <dd>
                       {%- if property.last contains '/uploads/' -%}
@@ -47,6 +65,8 @@
                             />
                         </span>
                       </a>
+                      {%- elsif property.first == 'Gift wrap for' -%}
+                        {% render 'gift-wrap-for-list', value: property.last %}
                       {%- else -%}
                         {{ property.last }} 
                       {%- endif -%}
@@ -114,13 +134,14 @@
                 </ul>
               </div>
               {%- endif -%} 
+        {% render 'gift-wrap-selector', cart: cart, context: 'minicart_banner' %}
         <div class="subtotal">
           <span class="text">{{ 'cart.label.total' | t }}</span>
           <span class="js-total-price">{{ cart.total_price | money }}</span>
         </div>
         <div class="cms-group-button">
           <a class="cms-btn-cart" href="{{ routes.cart_url }}">{{ 'cart.general.view' | t }}</a>
-          <a class="cms-btn cms-btn-check" href="{{routes.cart_url | replace_last : "cart", "checkout"}}">{{ 'cart.general.checkout' | t }}</a>
+          <a class="cms-btn cms-btn-check" data-pp-checkout-btn href="{{routes.cart_url | replace_last : "cart", "checkout"}}">{{ 'cart.general.checkout' | t }}</a>
         </div>
 		
       </div>

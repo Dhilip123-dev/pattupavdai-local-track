@@ -51,27 +51,7 @@
 {% endif %}
 {% if settings.show_gift %}  
 <div class="alo_addon" id="addon_gift">
-  <div class="alo_addon-content">
-  <div class="add-order-gift">
-      {% render 'icon_gift' %}
-      {%- assign product = all_products[settings.product_gift] %}
-      {%- assign price = product.price | money %}
-      {% if product != blank %}
-      <p>{{'cart.general.gift_wrap_html' | t : money: price}}</p>
-      {% endif %}
-  </div>
-  </div>
-  <div class="alo_addon-actions">
-        {% if product != blank %}
-          <a href="{{ product.url }}" data-pid="{{ product.variants.first.id }}" class="js_add_to_cart_button alo_add-giftwrap btn w-full">
-            <div class="laber-loading">
-                  <div class="circle-loadding"><span></span></div>
-              </div>
-            <span>{{ 'cart.general.add_gift_wrap' | t }}</span> 
-          </a>
-        {% endif %}
-  <button type="button" class="btn-cancel btn-secondary">{{'cart.general.cancel' | t}}</button>
-  </div>
+  {% render 'gift-wrap-selector', cart: cart, context: 'minicart' %}
 </div>
 {% endif %}
 {% if settings.show_estimate %}  
