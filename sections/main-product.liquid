@@ -132,14 +132,18 @@
                     {% assign pure_cotton_pavadai_10_yr_image = 'https://cdn.shopify.com/s/files/1/0884/8788/7121/files/Cotton_Pavadai_10_yr.webp?v=1789021775' %}
                     {% assign designer_pavadai_image = 'https://cdn.shopify.com/s/files/1/0884/8788/7121/files/Designer_Pavadai_2152107a-49d0-454f-8f13-041e43bc948c.webp?v=1789021774' %}
                     {% assign kurti_image = 'https://cdn.shopify.com/s/files/1/0884/8788/7121/files/kurti_25d222cd-214e-4258-8c12-3014fc3d92a8.webp?v=1789022219' %}
+                    {% assign kurti_3_piece_image = 'https://cdn.shopify.com/s/files/1/0884/8788/7121/files/kurti_3-Piece_Salwar_Set.webp?v=1796361639' %}
+                    {% assign kurti_2_piece_image = 'https://cdn.shopify.com/s/files/1/0884/8788/7121/files/kurti_2-Piece.webp?v=1796361638' %}
                     {% assign traditional_half_saree_image = half_saree_image %}
 
                     {% comment %}
                       =============================================================================
-                      CONDITIONAL PREVIEW IMAGE MATCHING SYSTEM (STRICT 2-TIER PRIORITY: TAGS > TITLE)
-                      Priority 1: product.tags  -> If any tag matches a garment category, select it and stop.
-                      Priority 2: product.title -> If tags do NOT match, check product title.
-                      Strict Fallback           -> If NONE match, show NOTHING (final_image_src = '').
+                      CONDITIONAL PREVIEW IMAGE MATCHING SYSTEM (PRIORITY: TAGS > TITLE > KURTI COLLECTION)
+                      Priority 1: product.tags        -> If any tag matches a garment category, select it and stop.
+                      Priority 2: product.title       -> If tags do NOT match, check product title.
+                      Priority 3: product.collections -> Fallback for Kurti / Salwar Set / Co-ord Set collections
+                                                         or 2-piece set matches (excluding Boys).
+                      Strict Fallback                 -> If NONE match, show NOTHING (final_image_src = '').
 
                       CRITICAL NOTE:
                       - Standalone single words (such as 'cotton', 'silk') are STRICTLY FORBIDDEN
@@ -151,6 +155,17 @@
                     {% endcomment %}
                     {% assign prod_title_str = product.title | downcase %}
                     {% assign prod_tags_str = product.tags | join: ' ' | downcase %}
+                    {% assign prod_collections_str = product.collections | map: 'title' | join: ' ' | downcase %}
+                    {% if collection != blank and collection.title != blank %}
+                      {% assign current_collection_title = collection.title | downcase %}
+                      {% unless prod_collections_str contains current_collection_title %}
+                        {% assign prod_collections_str = prod_collections_str | append: ' ' | append: current_collection_title %}
+                      {% endunless %}
+                    {% endif %}
+                    {% assign is_boys_context = false %}
+                    {% if prod_tags_str contains 'boys' or prod_title_str contains 'boys' or prod_collections_str contains 'boys' or prod_tags_str contains 'boy ' or prod_title_str contains 'boy ' or prod_collections_str contains 'boy ' %}
+                      {% assign is_boys_context = true %}
+                    {% endif %}
 
                     {% assign pp_matched_type = '' %}
                     {% assign pp_match_context = '' %}
@@ -169,12 +184,16 @@
                       {% assign pp_matched_type = 'frocks' %}
                       {% assign pp_match_context = prod_tags_str %}
                       {% assign pp_match_source = 'tag' %}
-                    {% elsif prod_tags_str contains 'cotton pavadai' or prod_tags_str contains 'cotton pattupavadai' or prod_tags_str contains 'cotton pattu pavadai' or prod_tags_str contains 'cotton pattupavadi' or prod_tags_str contains 'cotton pavada' or prod_tags_str contains 'pure cotton pavadai' or prod_tags_str contains 'pure cotton pattupavadai' or prod_tags_str contains 'pure cotton pattu pavadai' or prod_tags_str contains 'pure silk pavadai' or prod_tags_str contains 'pure silk pattupavadai' or prod_tags_str contains 'pure silk pattu pavadai' or prod_tags_str contains 'silk pavadai' or prod_tags_str contains 'silk pattupavadai' or prod_tags_str contains 'designer silk pavadai' or prod_tags_str contains 'designer silk pattupavadai' or prod_tags_str contains 'designer pattu pavadai' or prod_tags_str contains 'designer pavadai' or prod_tags_str contains 'designer pattupavadai' or prod_tags_str contains 'pattu pavadai' or prod_tags_str contains 'pattupavadai' or prod_tags_str contains 'pattu pavada' or prod_tags_str contains 'pattupavada' or prod_tags_str contains 'pattupavadi' or prod_tags_str contains 'pavadai' or prod_tags_str contains 'pavada' or prod_tags_str contains 'lehenga' or prod_tags_str contains 'kurti' or prod_tags_str contains 'salwar' or prod_tags_str contains 'cord set' %}
+                    {% elsif prod_tags_str contains 'cotton pavadai' or prod_tags_str contains 'cotton pattupavadai' or prod_tags_str contains 'cotton pattu pavadai' or prod_tags_str contains 'cotton pattupavadi' or prod_tags_str contains 'cotton pavada' or prod_tags_str contains 'pure cotton pavadai' or prod_tags_str contains 'pure cotton pattupavadai' or prod_tags_str contains 'pure cotton pattu pavadai' or prod_tags_str contains 'pure silk pavadai' or prod_tags_str contains 'pure silk pattupavadai' or prod_tags_str contains 'pure silk pattu pavadai' or prod_tags_str contains 'silk pavadai' or prod_tags_str contains 'silk pattupavadai' or prod_tags_str contains 'designer silk pavadai' or prod_tags_str contains 'designer silk pattupavadai' or prod_tags_str contains 'designer pattu pavadai' or prod_tags_str contains 'designer pavadai' or prod_tags_str contains 'designer pattupavadai' or prod_tags_str contains 'pattu pavadai' or prod_tags_str contains 'pattupavadai' or prod_tags_str contains 'pattu pavada' or prod_tags_str contains 'pattupavada' or prod_tags_str contains 'pattupavadi' or prod_tags_str contains 'pavadai' or prod_tags_str contains 'pavada' or prod_tags_str contains 'lehenga' %}
                       {% assign pp_matched_type = 'pattupavadai' %}
                       {% assign pp_match_context = prod_tags_str %}
                       {% assign pp_match_source = 'tag' %}
                     {% elsif prod_tags_str contains 'boys shirt' or prod_tags_str contains 'boy shirt' or prod_tags_str contains 'boys kurta' or prod_tags_str contains 'boy kurta' or prod_tags_str contains 'boys dhoti' or prod_tags_str contains 'boy dhoti' or prod_tags_str contains 'shirt and dhoti' or prod_tags_str contains 'shirt & dhoti' %}
                       {% assign pp_matched_type = 'boys' %}
+                      {% assign pp_match_context = prod_tags_str %}
+                      {% assign pp_match_source = 'tag' %}
+                    {% elsif prod_tags_str contains 'kurti' or prod_tags_str contains 'kurtis' or prod_tags_str contains 'salwar set with dupatta' or prod_tags_str contains 'salwar' or prod_tags_str contains 'co-ord set' or prod_tags_str contains 'co ord set' or prod_tags_str contains 'coord set' or prod_tags_str contains 'cord set' or prod_tags_str contains 'co-ord' %}
+                      {% assign pp_matched_type = 'kurti' %}
                       {% assign pp_match_context = prod_tags_str %}
                       {% assign pp_match_source = 'tag' %}
                     {% endif %}
@@ -193,7 +212,7 @@
                         {% assign pp_matched_type = 'frocks' %}
                         {% assign pp_match_context = prod_title_str %}
                         {% assign pp_match_source = 'title' %}
-                      {% elsif prod_title_str contains 'cotton pavadai' or prod_title_str contains 'cotton pattupavadai' or prod_title_str contains 'cotton pattu pavadai' or prod_title_str contains 'cotton pattupavadi' or prod_title_str contains 'cotton pavada' or prod_title_str contains 'pure cotton pavadai' or prod_title_str contains 'pure cotton pattupavadai' or prod_title_str contains 'pure cotton pattu pavadai' or prod_title_str contains 'pure silk pavadai' or prod_title_str contains 'pure silk pattupavadai' or prod_title_str contains 'pure silk pattu pavadai' or prod_title_str contains 'silk pavadai' or prod_title_str contains 'silk pattupavadai' or prod_title_str contains 'designer silk pavadai' or prod_title_str contains 'designer silk pattupavadai' or prod_title_str contains 'designer pattu pavadai' or prod_title_str contains 'designer pavadai' or prod_title_str contains 'designer pattupavadai' or prod_title_str contains 'pattu pavadai' or prod_title_str contains 'pattupavadai' or prod_title_str contains 'pattu pavada' or prod_title_str contains 'pattupavada' or prod_title_str contains 'pattupavadi' or prod_title_str contains 'pavadai' or prod_title_str contains 'pavada' or prod_title_str contains 'lehenga' or prod_title_str contains 'kurti' or prod_title_str contains 'salwar' or prod_title_str contains 'cord set' %}
+                      {% elsif prod_title_str contains 'cotton pavadai' or prod_title_str contains 'cotton pattupavadai' or prod_title_str contains 'cotton pattu pavadai' or prod_title_str contains 'cotton pattupavadi' or prod_title_str contains 'cotton pavada' or prod_title_str contains 'pure cotton pavadai' or prod_title_str contains 'pure cotton pattupavadai' or prod_title_str contains 'pure cotton pattu pavadai' or prod_title_str contains 'pure silk pavadai' or prod_title_str contains 'pure silk pattupavadai' or prod_title_str contains 'pure silk pattu pavadai' or prod_title_str contains 'silk pavadai' or prod_title_str contains 'silk pattupavadai' or prod_title_str contains 'designer silk pavadai' or prod_title_str contains 'designer silk pattupavadai' or prod_title_str contains 'designer pattu pavadai' or prod_title_str contains 'designer pavadai' or prod_title_str contains 'designer pattupavadai' or prod_title_str contains 'pattu pavadai' or prod_title_str contains 'pattupavadai' or prod_title_str contains 'pattu pavada' or prod_title_str contains 'pattupavada' or prod_title_str contains 'pattupavadi' or prod_title_str contains 'pavadai' or prod_title_str contains 'pavada' or prod_title_str contains 'lehenga' %}
                         {% assign pp_matched_type = 'pattupavadai' %}
                         {% assign pp_match_context = prod_title_str %}
                         {% assign pp_match_source = 'title' %}
@@ -201,6 +220,26 @@
                         {% assign pp_matched_type = 'boys' %}
                         {% assign pp_match_context = prod_title_str %}
                         {% assign pp_match_source = 'title' %}
+                      {% elsif prod_title_str contains 'kurti' or prod_title_str contains 'kurtis' or prod_title_str contains 'salwar set with dupatta' or prod_title_str contains 'salwar' or prod_title_str contains 'co-ord set' or prod_title_str contains 'co ord set' or prod_title_str contains 'coord set' or prod_title_str contains 'cord set' or prod_title_str contains 'co-ord' %}
+                        {% assign pp_matched_type = 'kurti' %}
+                        {% assign pp_match_context = prod_title_str %}
+                        {% assign pp_match_source = 'title' %}
+                      {% endif %}
+                    {% endif %}
+
+                    {% comment %} --- PRIORITY 3: CHECK COLLECTION TITLES & 2-PIECE SET FALLBACK FOR KURTI --- {% endcomment %}
+                    {% if pp_matched_type == blank %}
+                      {% if prod_collections_str contains 'kurti' or prod_collections_str contains 'kurtis' or prod_collections_str contains 'salwar set with dupatta' or prod_collections_str contains 'salwar' or prod_collections_str contains 'co-ord set' or prod_collections_str contains 'co ord set' or prod_collections_str contains 'coord set' or prod_collections_str contains 'cord set' or prod_collections_str contains 'co-ord' %}
+                        {% assign pp_matched_type = 'kurti' %}
+                        {% assign pp_match_context = prod_collections_str %}
+                        {% assign pp_match_source = 'collection' %}
+                      {% elsif is_boys_context == false %}
+                        {% assign combined_piece_str = prod_title_str | append: ' ' | append: prod_tags_str | append: ' ' | append: prod_collections_str %}
+                        {% if combined_piece_str contains '2 piece' or combined_piece_str contains '2-piece' or combined_piece_str contains '2pieceset' %}
+                          {% assign pp_matched_type = 'kurti' %}
+                          {% assign pp_match_context = combined_piece_str %}
+                          {% assign pp_match_source = 'piece_set' %}
+                        {% endif %}
                       {% endif %}
                     {% endif %}
 
@@ -237,6 +276,16 @@
                           {% assign conditional_image_src = silk_gown_image %}
                         {% else %}
                           {% assign conditional_image_src = long_gown_image %}
+                        {% endif %}
+
+                      {% when 'kurti' %}
+                        {% assign kurti_check_str = prod_title_str | append: ' ' | append: prod_tags_str | append: ' ' | append: prod_collections_str %}
+                        {% if kurti_check_str contains 'salwar set with dupatta' or kurti_check_str contains '3 piece' or kurti_check_str contains '3-piece' or kurti_check_str contains '3pieceset' %}
+                          {% assign conditional_image_src = kurti_3_piece_image %}
+                        {% elsif kurti_check_str contains 'co-ord set' or kurti_check_str contains 'co ord set' or kurti_check_str contains 'coord set' or kurti_check_str contains 'cord set' or kurti_check_str contains 'co-ord' or kurti_check_str contains '2 piece' or kurti_check_str contains '2-piece' or kurti_check_str contains '2pieceset' %}
+                          {% assign conditional_image_src = kurti_2_piece_image %}
+                        {% else %}
+                          {% assign conditional_image_src = kurti_image %}
                         {% endif %}
 
                       {% when 'pattupavadai' %}
@@ -276,9 +325,6 @@
                         {% elsif prod_title_str contains 'pure silk pavadai' or prod_title_str contains 'pure silk pattupavadai' or prod_title_str contains 'pure silk pattu pavadai' or pp_match_context contains 'pure silk pavadai' or pp_match_context contains 'pure silk pattupavadai' or pp_match_context contains 'pure silk pattu pavadai' %}
                           {% assign current_pavadai_default = pure_silk_pavadai_image %}
                           {% assign current_pavadai_large = pure_silk_pavadai_10_yr_image %}
-                        {% elsif prod_title_str contains 'kurti' or prod_title_str contains 'salwar' or prod_title_str contains 'cord set' or pp_match_context contains 'kurti' or pp_match_context contains 'salwar' or pp_match_context contains 'cord set' %}
-                          {% assign current_pavadai_default = kurti_image %}
-                          {% assign current_pavadai_large = kurti_image %}
                         {% else %}
                           {% assign current_pavadai_default = '' %}
                           {% assign current_pavadai_large = '' %}
