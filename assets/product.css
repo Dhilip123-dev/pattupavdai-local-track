@@ -2567,7 +2567,8 @@ select.product-options__section {
   height: 10px;
   position: relative;
   background-color: #ccc;
-  border: 3px;
+  border-radius: 3px;
+  overflow: hidden;
 }
 .laber_progress {
   position: absolute;
@@ -2575,6 +2576,7 @@ select.product-options__section {
   top: 0;
   left: 0;
   bottom: 0;
+  max-width: 100%;
   border-radius: 3px;
 }
 .free-shipping {

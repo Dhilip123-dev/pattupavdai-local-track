@@ -627,8 +627,9 @@ if (!customElements.get("product-options")) {
           )
         );
       }
-      if ($progress) {
-        $progress.width(quantity / (min / 100) + "%");
+      if ($progress.length && min > 0) {
+        var progressPercent = Math.min(Math.max(quantity / (min / 100), 0), 100);
+        $progress.css("width", progressPercent + "%");
       }
       if ($stock_countdown.length) {
         $stock_countdown[

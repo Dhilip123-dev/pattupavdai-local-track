@@ -2359,6 +2359,8 @@
                                   {%- assign countdown_range_quotient = total_items | times: 1.0 | divided_by: 100 -%}
                                   {%- assign countdown_range_procent = quantity
                                     | divided_by: countdown_range_quotient
+                                    | at_most: 100
+                                    | at_least: 0
                                   -%}
 
                                   <div

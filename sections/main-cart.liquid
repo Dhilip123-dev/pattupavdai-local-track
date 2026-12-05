@@ -227,17 +227,28 @@
                 {% endfor %}
                 <tr class="checkout-cart group-button">
                   <td colspan="4">
-                    <div class="left">
-                      <a class="btn" href="{{ routes.root_url }}" class="continue-shopping submit">
-                        <span>{{'cart.general.continue_shopping' | t }}</span>
-                      </a>
-                    </div>
-                    <div class="right">
-                       {% if cart.item_count > 1 %}
-                      <a href="javascript:void(0);" class="btn update clear-cart">
-                        <span>{{ 'cart.general.delete' |t}}</span>
-                      </a>
-                       {% endif %}  
+                    <div class="pp-cart-actions-row">
+                      <div class="left">
+                        <a class="btn continue-shopping submit" href="{{ routes.root_url }}">
+                          <span>{{'cart.general.continue_shopping' | t }}</span>
+                        </a>
+                      </div>
+                      <div class="right">
+                        {% if cart.item_count > 1 %}
+                        <a href="javascript:void(0);" class="btn update clear-cart">
+                          <span>{{ 'cart.general.delete' |t}}</span>
+                        </a>
+                        {% endif %}
+                        <button
+                          type="submit"
+                          data-confirm="ck_lumise"
+                          data-pp-checkout-btn
+                          name="checkout"
+                          class="btn btn_checkout pp-cart-inline-checkout"
+                        >
+                          <span>{{ 'cart.general.checkout' | t }}</span>
+                        </button>
+                      </div>
                     </div>
                   </td>
                 </tr>
