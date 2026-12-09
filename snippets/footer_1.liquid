@@ -1,10 +1,10 @@
           {%- for block in section.blocks -%}
                   {%-capture Heading -%}  
                     {%- if block.settings.title != blank -%}
-                       <h3 class="widget-title {{ block.settings.text_size }}">
+                       <p class="widget-title {{ block.settings.text_size }}">
                           <span class="txt_title alo-color alo-text-transform" style="--alo-color:{{ block.settings.cl_heading }};--alo-text-transform:{{ block.settings.text_transform }};">{{block.settings.title}}</span>
                           <span class="icon_mobile alo-color" style="--alo-color:{{ block.settings.cl_heading }};" ><i class="laber-icon-down icon-chevron-down"></i><i class="laber-icon-up icon-chevron-up"></i></span>
-                        </h3>
+                        </p>
                     {% endif %}  
                   {%-endcapture -%} 
                   {% case block.settings.col %}

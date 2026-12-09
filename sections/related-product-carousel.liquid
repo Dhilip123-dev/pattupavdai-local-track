@@ -37,7 +37,7 @@
     {% if section.settings.title != blank %}
       <div class="wrap_title {{ section.settings.text_size }}">
         {% if section.settings.subtitle != blank %}<div class="h3 section-subtitle alo-text-transform" style="--alo-text-transform:{{ section.settings.text_transform }}">{{section.settings.subtitle}}</div>{% endif %}  
-        <h3 class="section-title alo-text-transform" style="--alo-text-transform:{{ section.settings.text_transform }}">{{section.settings.title}}</h3>  
+        <h2 class="section-title alo-text-transform" style="--alo-text-transform:{{ section.settings.text_transform }}">{{section.settings.title}}</h2>  
         {% if section.settings.content!= blank %}
           <div class="content">{{section.settings.content}}</div>
         {% endif %}

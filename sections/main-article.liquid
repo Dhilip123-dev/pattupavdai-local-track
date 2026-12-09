@@ -22,7 +22,7 @@
     <div class="content-blog">    	
     <div class="head head-article">
       <div class="cms-group-title">
-        <h3 class="blog"><a href="{{blog.url}}">{{blog.title}}</a></h3>
+        <p class="blog"><a href="{{blog.url}}">{{blog.title}}</a></p>
         <h1><a class="h3" href="{{ article.url}}" title="{{ article.title }}" class="post-title">{{ article.title }}</a></h1>
       </div>
       <div class="wrap-date">
@@ -78,7 +78,7 @@
         {% if section.settings.comment_use_chk %}
         <div id="primary" class="list-comment content-form">  
           {% if article.comments_count > 0%}
-          	<h4 class="main-title">{% if article.comments_count > 1 %}{{ 'blogs.comments.comments_with_count.other' | t : count : article.comments_count}} {% else %} {{ 'blogs.comments.comments_with_count.one' | t : count : article.comments_count}} {% endif %}</h4>
+          	<h2 class="main-title">{% if article.comments_count > 1 %}{{ 'blogs.comments.comments_with_count.other' | t : count : article.comments_count}} {% else %} {{ 'blogs.comments.comments_with_count.one' | t : count : article.comments_count}} {% endif %}</h2>
 		  {% endif %}
           {% paginate article.comments by 3 %}
             {% if blog.comments_enabled? %}

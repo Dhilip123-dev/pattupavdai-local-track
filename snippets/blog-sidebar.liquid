@@ -4,7 +4,7 @@
   class="col-xs-12 col-sm-12 col-md-3 sidebar js-sidebar-mobile-content sidebar-moible sidebar-{% if layout == 2 or layout ==5 %}left{% else %}right{% endif %} ps-container"
 >
   <div class="title_sidebar">
-    <h3>{{ 'blogs.article.sidebar' | t }}</h3>
+    <p class="sidebar-title">{{ 'blogs.article.sidebar' | t }}</p>
     <div class="js-close-sidebar close-sidebar-btn hidden-lg hidden-md"><i class="icon-x"></i></div>
   </div>
 
@@ -34,14 +34,14 @@
         </div>
       {%- when 'social' -%}
         <div class="widget widget-text sidebar-border">
-          <h3 class="widgettitle">{{ block.settings.title }}</h3>
+          <h2 class="widgettitle">{{ block.settings.title }}</h2>
           <div class="content">
             {% include 'social_link' %}
           </div>
         </div>
       {%- when 'category' -%}
         <div class="widget widget-blog-categories sidebar-border">
-          <h3 class="widgettitle">{{ block.settings.title_category_sidebar }}</h3>
+          <h2 class="widgettitle">{{ block.settings.title_category_sidebar }}</h2>
           {%- assign limit = block.settings.pagination_limit_category -%}
           <ul class="blog-categories">
             {% if linklists['blog-category'].links.size > 0 %}
@@ -74,7 +74,7 @@
         {%- assign limit = block.settings.limit_blog_latest -%}
         {%- assign blogs = blogs[block.settings.blog].articles -%}
         <div class="widget widget-recent-post sidebar-border">
-          <h3 class="widgettitle">{{ block.settings.title }}</h3>
+          <h2 class="widgettitle">{{ block.settings.title }}</h2>
           <ul class="list-recent-posts blog-list">
             {% for article in blogs limit: limit %}
               {% if forloop.first %}
@@ -147,7 +147,7 @@
         </div>
       {%- when 'newsletter' -%}
         <div class="widget widget-recent-post sidebar-border">
-          <h3 class="widgettitle">{{ block.settings.title }}</h3>
+          <h2 class="widgettitle">{{ block.settings.title }}</h2>
           <p class="widget_sub_title">{{ block.settings.subtitle }}</p>
           <form
             id="newsletterForm"
@@ -194,7 +194,7 @@
       {%- when 'tags' -%}
         {%- assign limit = block.settings.limit_tags -%}
         <div class="widget widget-tags-post sidebar-border">
-          <h3 class="widgettitle">{{ block.settings.title }}</h3>
+          <h2 class="widgettitle">{{ block.settings.title }}</h2>
           <ul>
             {% for tag in blog.all_tags limit: limit %}
               {% if current_tags contains tag %}
