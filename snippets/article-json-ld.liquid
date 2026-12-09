@@ -1,27 +1,68 @@
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": "{{ article.url }}"
-    },
-    "headline": "{{ article.title }}",
-    "description": "{{ article.excerpt }}",
-    "image": "{{ article.image.src }}",
-    "author": {
-      "@type": "Person",
-      "name": "{{ article.author }}"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "{{ shop.name }}",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://cdn.shopify.com/s/files/1/0780/8257/2610/files/Discounted-Cables.jpg"
-      }
-    },
-    "datePublished": "{{ article.published_at | date: '%Y-%m-%d' }}",
-    "dateModified": "{{ article.updated_at | date: '%Y-%m-%d' }}"
-  }
-</script>
+{%- if article != blank -%}
+  {%- liquid
+    assign article_canonical_url = request.origin | append: article.url
+    assign article_desc_source = page_description | default: article.excerpt_or_content
+    assign article_desc = article_desc_source | strip_html | strip_newlines | strip | truncate: 300
+    assign article_published = article.published_at | default: article.created_at | date: '%Y-%m-%dT%H:%M:%SZ'
+    assign article_modified = article.updated_at | default: article.published_at | default: article.created_at | date: '%Y-%m-%dT%H:%M:%SZ'
+    assign org_logo = settings.logo | default: settings.logo_page | default: shop.brand.logo
+
+    assign author_url = request.origin
+    if blog.url != blank
+      assign author_url = request.origin | append: blog.url
+    endif
+  -%}
+  {%- capture article_image_url -%}{%- render 'schema-image-url', image: article.image, width: 1200 -%}{%- endcapture -%}
+  {%- assign article_image_url = article_image_url | strip -%}
+  {%- capture org_logo_url -%}{%- render 'schema-image-url', image: org_logo, width: 600 -%}{%- endcapture -%}
+  {%- assign org_logo_url = org_logo_url | strip -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "@id": {{ article_canonical_url | append: '#article' | json }},
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": {{ article_canonical_url | json }}
+      },
+      "url": {{ article_canonical_url | json }},
+      "headline": {{ article.title | strip_html | strip_newlines | strip | json }},
+      {%- if article_desc != blank %}
+      "description": {{ article_desc | json }},
+      {%- endif %}
+      {%- if article_image_url != blank %}
+      "image": [
+        {{ article_image_url | json }}
+      ],
+      {%- endif %}
+      {%- if blog.title != blank %}
+      "articleSection": {{ blog.title | strip_html | strip_newlines | strip | json }},
+      {%- endif %}
+      "inLanguage": {{ request.locale.iso_code | default: shop.locale | json }},
+      "author": {
+        {%- if article.author != blank %}
+        "@type": "Person",
+        "name": {{ article.author | strip_html | strip_newlines | strip | json }},
+        "url": {{ author_url | json }}
+        {%- else %}
+        "@type": "Organization",
+        "name": {{ shop.name | json }},
+        "url": {{ request.origin | json }}
+        {%- endif %}
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": {{ shop.name | json }},
+        "url": {{ request.origin | json }}
+        {%- if org_logo_url != blank %},
+        "logo": {
+          "@type": "ImageObject",
+          "url": {{ org_logo_url | json }}
+        }
+        {%- endif %}
+      },
+      "datePublished": {{ article_published | json }},
+      "dateModified": {{ article_modified | json }}
+    }
+  </script>
+{%- endif -%}

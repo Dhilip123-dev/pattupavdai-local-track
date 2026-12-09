@@ -26,6 +26,7 @@
       <meta name="description" content="{{ settings.home_keywords | escape }}">
     {% endif %}
   {% render 'meta-tags' %}
+  {% render 'schema-json-ld' %}
   {%- if settings.favicon != blank %}<link rel="shortcut icon" type="image/png" href="{{ settings.favicon | img_url: '32x' }}">{% endif -%}
   {%- if settings.favicon_apple != blank %}<link rel="apple-touch-icon-precomposed" type="image/png" sizes="152x152" href="{{ settings.favicon_apple | img_url: '152x' }}">{% endif -%}
   {% comment %}{% include 'social-meta-tags' %} {% endcomment %}

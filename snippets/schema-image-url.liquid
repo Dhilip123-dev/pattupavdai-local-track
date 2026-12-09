@@ -1,0 +1,19 @@
+{%- comment -%}
+  Resolves a Shopify image object into an absolute HTTPS URL for JSON-LD schema.
+  Parameters:
+    - image: Shopify image/media drop
+    - width: Target width in pixels (default 1200)
+{%- endcomment -%}
+{%- if image != blank -%}
+  {%- assign target_width = width | default: 1200 -%}
+  {%- assign raw_url = image | image_url: width: target_width -%}
+  {%- assign prefix_http = raw_url | slice: 0, 4 -%}
+  {%- assign prefix_proto = raw_url | slice: 0, 2 -%}
+  {%- if prefix_http == 'http' -%}
+    {{- raw_url -}}
+  {%- elsif prefix_proto == '//' -%}
+    {{- raw_url | prepend: 'https:' -}}
+  {%- else -%}
+    {{- raw_url | prepend: request.origin -}}
+  {%- endif -%}
+{%- endif -%}

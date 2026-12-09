@@ -1,0 +1,279 @@
+{%- unless request.page_type == 'captcha' or request.page_type == 'password' -%}
+  {%- liquid
+    assign home_url = request.origin | append: routes.root_url
+    assign website_id = request.origin | append: '/#website'
+    assign org_id = request.origin | append: '/#organization'
+    assign lang_code = request.locale.iso_code | default: shop.locale
+    assign home_label = 'layout.breadcrumbs.home' | t | strip_html | strip_newlines | strip
+    assign org_logo = settings.logo | default: settings.logo_page | default: shop.brand.logo
+
+    assign webpage_type = blank
+    assign webpage_name = blank
+    assign webpage_url = blank
+    assign webpage_desc = blank
+    assign webpage_image = blank
+
+    assign bc_2_name = blank
+    assign bc_2_url = blank
+    assign bc_3_name = blank
+    assign bc_3_url = blank
+  -%}
+  {%- capture org_logo_url -%}{%- render 'schema-image-url', image: org_logo, width: 600 -%}{%- endcapture -%}
+  {%- assign org_logo_url = org_logo_url | strip -%}
+
+  {%- case request.page_type -%}
+    {%- when 'index' -%}
+      {%- assign search_target = request.origin | append: routes.search_url | append: '?q={search_term_string}' -%}
+      {%- capture same_as_raw -%}
+        {%- if settings.footer_social_facebook_enable and settings.footer_social_facebook_link != blank -%}
+          {%- assign fb_prefix = settings.footer_social_facebook_link | slice: 0, 4 -%}
+          {%- if fb_prefix == 'http' -%}{{ settings.footer_social_facebook_link }}|||{%- endif -%}
+        {%- endif -%}
+        {%- if settings.footer_social_instargram_enable and settings.footer_social_instargram_link != blank -%}
+          {%- assign ig_prefix = settings.footer_social_instargram_link | slice: 0, 4 -%}
+          {%- if ig_prefix == 'http' -%}{{ settings.footer_social_instargram_link }}|||{%- endif -%}
+        {%- endif -%}
+        {%- if settings.footer_social_twitter_enable and settings.footer_social_twitter_link != blank -%}
+          {%- assign tw_prefix = settings.footer_social_twitter_link | slice: 0, 4 -%}
+          {%- if tw_prefix == 'http' -%}{{ settings.footer_social_twitter_link }}|||{%- endif -%}
+        {%- endif -%}
+        {%- if settings.footer_social_pinterest_enable and settings.footer_social_pinterest_link != blank -%}
+          {%- assign pin_prefix = settings.footer_social_pinterest_link | slice: 0, 4 -%}
+          {%- if pin_prefix == 'http' -%}{{ settings.footer_social_pinterest_link }}|||{%- endif -%}
+        {%- endif -%}
+        {%- if settings.footer_social_youtube_enable and settings.footer_social_youtube_link != blank -%}
+          {%- assign yt_prefix = settings.footer_social_youtube_link | slice: 0, 4 -%}
+          {%- if yt_prefix == 'http' -%}{{ settings.footer_social_youtube_link }}|||{%- endif -%}
+        {%- endif -%}
+        {%- if settings.footer_social_tiktok_enable and settings.footer_social_tiktok_link != blank -%}
+          {%- assign tt_prefix = settings.footer_social_tiktok_link | slice: 0, 4 -%}
+          {%- if tt_prefix == 'http' -%}{{ settings.footer_social_tiktok_link }}|||{%- endif -%}
+        {%- endif -%}
+      {%- endcapture -%}
+      {%- assign same_as_list = same_as_raw | split: '|||' -%}
+
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "@id": {{ org_id | json }},
+          "name": {{ shop.name | json }},
+          "url": {{ request.origin | json }}
+          {%- if org_logo_url != blank -%},
+          "logo": {
+            "@type": "ImageObject",
+            "url": {{ org_logo_url | json }}
+          }
+          {%- endif -%}
+          {%- if same_as_list.size > 0 -%},
+          "sameAs": [
+            {%- for social_url in same_as_list -%}
+              {{ social_url | json }}{%- unless forloop.last -%},{%- endunless -%}
+            {%- endfor -%}
+          ]
+          {%- endif -%}
+        }
+      </script>
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "@id": {{ website_id | json }},
+          "name": {{ shop.name | json }},
+          "url": {{ home_url | json }},
+          "inLanguage": {{ lang_code | json }},
+          "publisher": {
+            "@id": {{ org_id | json }}
+          },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": {{ search_target | json }}
+            },
+            "query-input": "required name=search_term_string"
+          }
+        }
+      </script>
+
+    {%- when 'article' -%}
+      {%- render 'article-json-ld' -%}
+      {%- liquid
+        if blog.title != blank and blog.url != blank
+          assign bc_2_name = blog.title | strip_html | strip_newlines | strip
+          assign bc_2_url = request.origin | append: blog.url
+          if article.title != blank and article.url != blank
+            assign bc_3_name = article.title | strip_html | strip_newlines | strip
+            assign bc_3_url = request.origin | append: article.url
+          endif
+        elsif article.title != blank and article.url != blank
+          assign bc_2_name = article.title | strip_html | strip_newlines | strip
+          assign bc_2_url = request.origin | append: article.url
+        endif
+      -%}
+
+    {%- when 'blog' -%}
+      {%- liquid
+        assign blog_fallback_url = request.origin | append: blog.url
+        assign blog_canonical_url = canonical_url | default: blog_fallback_url
+        assign blog_desc = page_description | strip_html | strip_newlines | strip | truncate: 300
+        if blog.title != blank and blog.url != blank
+          assign bc_2_name = blog.title | strip_html | strip_newlines | strip
+          assign bc_2_url = blog_fallback_url
+        endif
+      -%}
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Blog",
+          "@id": {{ blog_canonical_url | append: '#blog' | json }},
+          "name": {{ blog.title | strip_html | strip_newlines | strip | json }},
+          "url": {{ blog_canonical_url | json }},
+          "inLanguage": {{ lang_code | json }},
+          {%- if blog_desc != blank %}
+          "description": {{ blog_desc | json }},
+          {%- endif %}
+          "publisher": {
+            "@type": "Organization",
+            "name": {{ shop.name | json }},
+            "url": {{ request.origin | json }}
+            {%- if org_logo_url != blank -%},
+            "logo": {
+              "@type": "ImageObject",
+              "url": {{ org_logo_url | json }}
+            }
+            {%- endif -%}
+          }
+        }
+      </script>
+
+    {%- when 'collection' -%}
+      {%- liquid
+        assign col_fallback_url = request.origin | append: collection.url
+        assign webpage_type = 'CollectionPage'
+        assign webpage_name = collection.title | strip_html | strip_newlines | strip
+        assign webpage_url = canonical_url | default: col_fallback_url
+        assign col_desc_source = page_description | default: collection.description
+        assign webpage_desc = col_desc_source | strip_html | strip_newlines | strip | truncate: 300
+        if collection.title != blank and collection.url != blank
+          assign bc_2_name = webpage_name
+          assign bc_2_url = col_fallback_url
+        endif
+      -%}
+      {%- capture webpage_image -%}{%- render 'schema-image-url', image: collection.image, width: 1200 -%}{%- endcapture -%}
+      {%- assign webpage_image = webpage_image | strip -%}
+
+    {%- when 'list-collections' -%}
+      {%- liquid
+        assign cols_fallback_url = request.origin | append: routes.collections_url
+        assign webpage_type = 'CollectionPage'
+        assign webpage_name = page_title | strip_html | strip_newlines | strip
+        assign webpage_url = canonical_url | default: cols_fallback_url
+        assign webpage_desc = page_description | strip_html | strip_newlines | strip | truncate: 300
+        assign bc_2_name = 'layout.breadcrumbs.shop' | t | strip_html | strip_newlines | strip
+        assign bc_2_url = cols_fallback_url
+      -%}
+
+    {%- when 'page' -%}
+      {%- liquid
+        assign page_fallback_url = request.origin | append: page.url
+        assign webpage_type = 'WebPage'
+        if page.handle contains 'about'
+          assign webpage_type = 'AboutPage'
+        elsif page.handle contains 'contact'
+          assign webpage_type = 'ContactPage'
+        endif
+        assign webpage_name = page.title | strip_html | strip_newlines | strip
+        assign webpage_url = canonical_url | default: page_fallback_url
+        assign page_desc_source = page_description | default: page.content
+        assign webpage_desc = page_desc_source | strip_html | strip_newlines | strip | truncate: 300
+        if page.title != blank and page.url != blank
+          assign bc_2_name = webpage_name
+          assign bc_2_url = page_fallback_url
+        endif
+      -%}
+
+    {%- when 'search' -%}
+      {%- liquid
+        assign search_fallback_url = request.origin | append: routes.search_url
+        assign webpage_type = 'SearchResultsPage'
+        assign webpage_name = page_title | strip_html | strip_newlines | strip
+        assign webpage_url = canonical_url | default: search_fallback_url
+        assign bc_2_name = webpage_name
+        assign bc_2_url = search_fallback_url
+      -%}
+
+    {%- when 'product' -%}
+      {%- liquid
+        if collection.url != blank and collection.title != blank
+          assign bc_2_name = collection.title | strip_html | strip_newlines | strip
+          assign bc_2_url = request.origin | append: collection.url
+          if product.title != blank and product.url != blank
+            assign bc_3_name = product.title | strip_html | strip_newlines | strip
+            assign bc_3_url = request.origin | append: product.url
+          endif
+        elsif product.title != blank and product.url != blank
+          assign bc_2_name = product.title | strip_html | strip_newlines | strip
+          assign bc_2_url = request.origin | append: product.url
+        endif
+      -%}
+  {%- endcase -%}
+
+  {%- if webpage_type != blank -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": {{ webpage_type | json }},
+        "@id": {{ webpage_url | append: '#webpage' | json }},
+        "name": {{ webpage_name | json }},
+        "url": {{ webpage_url | json }},
+        "inLanguage": {{ lang_code | json }},
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": {{ website_id | json }},
+          "url": {{ home_url | json }}
+        }
+        {%- if webpage_desc != blank -%},
+        "description": {{ webpage_desc | json }}
+        {%- endif -%}
+        {%- if webpage_image != blank -%},
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": {{ webpage_image | json }}
+        }
+        {%- endif -%}
+      }
+    </script>
+  {%- endif -%}
+
+  {%- if bc_2_name != blank and bc_2_url != blank -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": {{ home_label | json }},
+            "item": {{ home_url | json }}
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ bc_2_name | json }},
+            "item": {{ bc_2_url | json }}
+          }
+          {%- if bc_3_name != blank and bc_3_url != blank -%},
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": {{ bc_3_name | json }},
+            "item": {{ bc_3_url | json }}
+          }
+          {%- endif -%}
+        ]
+      }
+    </script>
+  {%- endif -%}
+{%- endunless -%}
