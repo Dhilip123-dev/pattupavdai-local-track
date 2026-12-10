@@ -2371,6 +2371,9 @@
   bottom: 0;
   left: 0;
   right: 0;
+  max-height: calc(100vh - 90px);
+  max-height: calc(100dvh - 90px);
+  overflow-y: auto;
   background: #f1f5f6;
   padding: 30px;
   border-top: 1px solid #e5e8ec;
@@ -4059,25 +4062,41 @@ input.search_header__input:focus {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-height: 220px;
+  max-height: 245px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
-  padding-right: 2px;
+  padding: 2px 6px 2px 0;
   margin-bottom: 10px;
+}
+.pp-giftwrap-list::-webkit-scrollbar {
+  width: 4px;
+}
+.pp-giftwrap-list::-webkit-scrollbar-track {
+  background: #e5e8ec;
+  border-radius: 4px;
+}
+.pp-giftwrap-list::-webkit-scrollbar-thumb {
+  background: #730449;
+  border-radius: 4px;
 }
 .hero_canvas .alo_addon .alo_addon-content .pp-giftwrap-option,
 .pp-giftwrap-option {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
   gap: 10px;
-  padding: 8px 10px;
+  padding: 10px 12px;
   margin-bottom: 0;
   border: 1px solid #e5e8ec;
   border-radius: 6px;
   background: #ffffff;
   cursor: pointer;
   transition: border-color 0.2s ease, background-color 0.2s ease;
-  min-height: 44px;
+  height: auto;
+  min-height: 62px;
+  line-height: 1.35;
 }
 .hero_canvas .alo_addon .alo_addon-content .pp-giftwrap-option.is-checked,
 .pp-giftwrap-option.is-checked {
@@ -4103,9 +4122,9 @@ input.search_header__input:focus {
   cursor: pointer;
 }
 .pp-giftwrap-thumb {
-  width: 36px;
-  height: 44px;
-  flex: 0 0 36px;
+  width: 38px;
+  height: 46px;
+  flex: 0 0 38px;
   border-radius: 4px;
   overflow: hidden;
   background: #f5f5f5;
@@ -4125,7 +4144,7 @@ input.search_header__input:focus {
 .pp-giftwrap-meta {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
   min-width: 0;
   flex: 1;
   text-align: left;
@@ -4133,7 +4152,8 @@ input.search_header__input:focus {
 .pp-giftwrap-title {
   font-size: 13px;
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.35;
+  letter-spacing: 0.2px;
   color: var(--color-main, #222222);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -4142,8 +4162,10 @@ input.search_header__input:focus {
   word-break: break-word;
 }
 .pp-giftwrap-variant {
+  display: block;
   font-size: 12px;
   line-height: 1.3;
+  letter-spacing: 0.2px;
   color: #666666;
 }
 .pp-giftwrap-count-badge {
@@ -4159,11 +4181,13 @@ input.search_header__input:focus {
 .pp-giftwrap-feedback {
   display: none;
   font-size: 12.5px;
-  line-height: 1.4;
-  padding: 8px 10px;
+  line-height: 1.45;
+  padding: 9px 12px;
   border-radius: 6px;
+  margin-top: 2px;
   margin-bottom: 10px;
   font-weight: 500;
+  text-align: left;
 }
 .pp-giftwrap-feedback.is-error {
   display: block;
@@ -4391,8 +4415,8 @@ body:has(.hero_canvas.act_opened) #ShopifyChat {
 @media only screen and (max-width: 480px) {
   .hero_canvas .alo_addon {
     padding: 18px 16px;
-    max-height: 82vh;
-    max-height: 82dvh;
+    max-height: 85vh;
+    max-height: 85dvh;
     overflow-y: auto;
   }
   .hero_canvas .alo_addon .alo_addon-actions {
@@ -4402,8 +4426,13 @@ body:has(.hero_canvas.act_opened) #ShopifyChat {
     height: 44px;
   }
   .pp-giftwrap-list {
-    max-height: 32vh;
-    max-height: 32dvh;
+    max-height: 35vh;
+    max-height: 35dvh;
+  }
+  .hero_canvas .alo_addon .alo_addon-content .pp-giftwrap-option,
+  .pp-giftwrap-option {
+    padding: 9px 10px;
+    min-height: 60px;
   }
   .hero_canvas .cms-bottom-group {
     padding: 16px 16px 0;

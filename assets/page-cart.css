@@ -905,6 +905,12 @@ input[type=checkbox]:checked+.checkmark:after {
   align-items: flex-start;
   line-height: 1.5;
   gap: 8px;
+  width: 100%;
+}
+.shoppingcart-content .add_gift p.pp-giftwrap-summary > span {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: break-word;
 }
 .shoppingcart-content .add_gift p.pp-giftwrap-summary svg {
   flex: 0 0 20px;

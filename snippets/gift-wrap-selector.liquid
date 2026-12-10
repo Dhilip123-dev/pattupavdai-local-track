@@ -73,9 +73,9 @@
         <span class="pp-minicart-gift-alert-icon">!</span>
         <span class="pp-minicart-gift-alert-text">
           {%- if dress_count == 0 -%}
-            Gift Wrap needs a product in cart — tap to remove Gift Wrap.
+            Gift Wrap requires at least one product in your cart. Click here to remove Gift Wrap.
           {%- else -%}
-            Gift Wrap ({{ gift_qty }}): Tick {{ required_checks }} {% if required_checks == 1 %}product{% else %}products{% endif %} ({{ saved_valid_count }}/{{ required_checks }}) to checkout — <u>Select now</u>
+            Gift Wrap ({{ gift_qty }}): Please select {{ required_checks }} {% if required_checks == 1 %}product{% else %}products{% endif %} ({{ saved_valid_count }}/{{ required_checks }}) to proceed to checkout — <u>Select now</u>
           {%- endif -%}
         </span>
       </button>
@@ -127,7 +127,7 @@
           {%- endfor -%}
         </div>
       {%- else -%}
-        <p class="pp-giftwrap-empty">Add a product to your cart before selecting Gift Wrap.</p>
+        <p class="pp-giftwrap-empty">Please add a product to your cart before selecting Gift Wrap.</p>
       {%- endif -%}
     {%- endcapture -%}
 
@@ -168,9 +168,9 @@
           <div class="pp-giftwrap-feedback{% if gift_qty > 0 and selection_valid == false %} is-error{% endif %}" role="alert">
             {%- if gift_qty > 0 and selection_valid == false -%}
               {%- if dress_count == 0 -%}
-                Please add a product or remove Gift Wrap to continue.
+                Please add a product to your cart or remove Gift Wrap to proceed.
               {%- else -%}
-                Please choose {{ required_checks }} {% if required_checks == 1 %}product{% else %}products{% endif %} ({{ saved_valid_count }}/{{ required_checks }} selected).
+                Please select {{ required_checks }} {% if required_checks == 1 %}product{% else %}products{% endif %} for Gift Wrap ({{ saved_valid_count }}/{{ required_checks }} selected) to proceed.
               {%- endif -%}
             {%- endif -%}
           </div>
@@ -209,10 +209,10 @@
                 <span class="pp-giftwrap-for-list">{{ saved_for_raw | replace: ' | ', ', ' }}</span>
               </span>
             {%- elsif dress_count == 0 -%}
-              <span class="pp-giftwrap-warn-text">Gift Wrap is in cart without any product. Please remove Gift Wrap or add a product.</span>
+              <span class="pp-giftwrap-warn-text">Gift Wrap requires at least one product in your cart. Please add a product or remove Gift Wrap to proceed.</span>
             {%- else -%}
               <span class="pp-giftwrap-warn-text">
-                You have <strong>{{ gift_qty }} Gift Wrap{% if gift_qty > 1 %}s{% endif %}</strong> — please select <strong>{{ required_checks }}</strong> {% if required_checks == 1 %}product{% else %}products{% endif %} ({{ saved_valid_count }}/{{ required_checks }} selected).
+                Please select <strong>{{ required_checks }}</strong> {% if required_checks == 1 %}product{% else %}products{% endif %} for your <strong>{{ gift_qty }} Gift Wrap{% if gift_qty > 1 %}s{% endif %}</strong> ({{ saved_valid_count }}/{{ required_checks }} selected) to proceed to checkout.
               </span>
             {%- endif -%}
           </p>
@@ -239,10 +239,10 @@
           {%- if dress_count > 0 -%}
             <div class="pp-giftwrap-panel-head">
               {%- if gift_qty > 0 -%}
-                Tick <strong>{{ required_checks }}</strong> {% if required_checks == 1 %}product{% else %}products{% endif %} for Gift Wrap
+                Select <strong>{{ required_checks }}</strong> {% if required_checks == 1 %}product{% else %}products{% endif %} for Gift Wrap
                 (<span class="pp-giftwrap-count-badge">{{ saved_valid_count }}/{{ required_checks }}</span>):
               {%- else -%}
-                Tick which product(s) you want gift wrapped ({{ gift_price_money }} each):
+                Select the product(s) you would like gift wrapped ({{ gift_price_money }} each):
               {%- endif -%}
             </div>
           {%- endif -%}
@@ -252,9 +252,9 @@
           <div class="pp-giftwrap-feedback{% if gift_qty > 0 and selection_valid == false %} is-error{% endif %}" role="alert">
             {%- if gift_qty > 0 and selection_valid == false -%}
               {%- if dress_count == 0 -%}
-                Please add a product or remove Gift Wrap to continue.
+                Please add a product to your cart or remove Gift Wrap to proceed.
               {%- else -%}
-                Please choose {{ required_checks }} {% if required_checks == 1 %}product{% else %}products{% endif %} to continue to checkout ({{ saved_valid_count }}/{{ required_checks }} selected).
+                Please select {{ required_checks }} {% if required_checks == 1 %}product{% else %}products{% endif %} for Gift Wrap ({{ saved_valid_count }}/{{ required_checks }} selected) to proceed to checkout.
               {%- endif -%}
             {%- endif -%}
           </div>

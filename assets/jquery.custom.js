@@ -131,22 +131,22 @@
 
   function getInvalidMessage(state, currentCheckedCount) {
     if (state.dressCount === 0) {
-      return 'Please add a product to your cart or remove Gift Wrap to continue.';
+      return 'Please add a product to your cart or remove Gift Wrap to proceed.';
     }
     var countText = typeof currentCheckedCount === 'number'
       ? ' (' + currentCheckedCount + '/' + state.requiredChecks + ' selected)'
       : '';
     return (
-      'You have ' +
-      state.giftQty +
-      ' ' +
-      formatPlural(state.giftQty, 'Gift Wrap', 'Gift Wraps') +
-      ' — please choose ' +
+      'Please select ' +
       state.requiredChecks +
       ' ' +
       formatPlural(state.requiredChecks, 'product', 'products') +
+      ' for your ' +
+      state.giftQty +
+      ' ' +
+      formatPlural(state.giftQty, 'Gift Wrap', 'Gift Wraps') +
       countText +
-      ' to continue.'
+      ' to proceed.'
     );
   }
 
@@ -329,7 +329,7 @@
       }).then(function (r) {
         return r.json().then(function (data) {
           if (!r.ok || data.status) {
-            throw new Error(data.description || 'Could not add Gift Wrap.');
+            throw new Error(data.description || 'Unable to add Gift Wrap. Please try again.');
           }
           return data;
         });
@@ -356,7 +356,7 @@
       .then(function (r) {
         return r.json().then(function (data) {
           if (!r.ok || data.status) {
-            throw new Error(data.description || 'Could not update Gift Wrap.');
+            throw new Error(data.description || 'Unable to update Gift Wrap. Please try again.');
           }
           return data;
         });
@@ -426,7 +426,7 @@
         setFeedback(
           $w,
           'You have ' + state.giftQty + ' ' + formatPlural(state.giftQty, 'Gift Wrap', 'Gift Wraps') +
-            ' — uncheck one first or increase Gift Wrap quantity.',
+            ' in your cart. Please deselect an item first or update the Gift Wrap quantity.',
           'error'
         );
         return;
@@ -438,7 +438,7 @@
         if (checked.count === state.requiredChecks) {
           setFeedback(
             $w,
-            checked.count + '/' + state.requiredChecks + ' selected — click Save Gift Wrap or Checkout to confirm.',
+            checked.count + '/' + state.requiredChecks + ' selected. Click Save Gift Wrap or proceed to Checkout to confirm.',
             'success'
           );
         } else {
@@ -460,7 +460,7 @@
       var checked = getCheckedInfo($w);
 
       if (state.giftQty === 0 && checked.count === 0) {
-        setFeedback($w, 'Please tick at least 1 product to continue.', 'error');
+        setFeedback($w, 'Please select at least 1 product to add Gift Wrap.', 'error');
         return;
       }
       if (state.giftQty > 0 && checked.count !== state.requiredChecks) {
@@ -482,7 +482,7 @@
           return fetchCartSectionHtml();
         })
         .catch(function (err) {
-          setFeedback($w, (err && err.message) || 'Could not save Gift Wrap. Please try again.', 'error');
+          setFeedback($w, (err && err.message) || 'Unable to save Gift Wrap. Please try again.', 'error');
         })
         .finally(function () {
           $btn.removeClass('ajax_loading').prop('disabled', false);
@@ -511,7 +511,7 @@
           return fetchCartSectionHtml();
         })
         .catch(function (err) {
-          setFeedback($w, (err && err.message) || 'Could not remove Gift Wrap.', 'error');
+          setFeedback($w, (err && err.message) || 'Unable to remove Gift Wrap. Please try again.', 'error');
         })
         .finally(function () {
           $btn.prop('disabled', false);
